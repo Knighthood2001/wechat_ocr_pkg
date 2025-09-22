@@ -1,10 +1,14 @@
 # 前言
 
-这是`kanadeblisst00`大佬开发的一个项目，但是只有0.0.3版本的。我是从PYPI上下载的。
+**关于 wechat-ocr 库版本兼容性问题的说明**
 
-当微信更新到`4.1.0.34`等版本，`wechat-ocr0.0.3`版本就不适用了。
+`kanadeblisst00` 开发者创建了一个名为 `wechat-ocr` 的优秀项目，但目前 PyPI 上仅发布了 0.0.3 版本。
 
-新版本的微信路径下有`mmmojo_64.dll`，但是没有`mmmojo.dll`。因此需要修改源码。
+如果您直接使用 `pip install wechat-ocr` 安装该库，在新版微信环境下可能会遇到运行问题。这是因为当微信客户端升级到4.1.0.34 等较新版本后，其内部文件结构发生了变化。
+
+具体来说，新版本的微信安装目录中只包含 `mmmojo_64.dll` 动态链接库文件，而不再提供 `mmmojo.dll` 文件。然而，`wechat-ocr 0.0.3` 版本的源代码默认尝试加载的是 `mmmojo.dll`，这就导致了库文件找不到的兼容性问题。
+
+为了解决这个版本不匹配的问题，需要手动修改 `wechat-ocr` 的源代码，将其 DLL 加载逻辑调整为优先识别或兼容 `mmmojo_64.dll` 文件，以确保能够在新版微信环境中正常运行。
 
 # 安装
 
@@ -57,4 +61,16 @@ pip install build
 
 ```shell
 python -m build
+```
+
+然后你就可以进行安装了
+
+```bash
+pip install dist/wechat_ocr-0.0.4.tar.gz
+``` 
+
+或者是进行可编辑模式安装
+
+```bash
+pip install -e .
 ```
