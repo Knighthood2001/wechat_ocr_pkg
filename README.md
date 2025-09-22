@@ -51,7 +51,7 @@ pip install dist/wechat_ocr-0.0.4.tar.gz
 
 当然，我目前没有经过多个设备的测试，如果你自己电脑上出现问题，可以自行修改源码。
 
-然后进行构建
+然后进行构建(安装构建工具)
 
 ```shell
 pip install build
